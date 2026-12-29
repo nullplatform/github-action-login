@@ -17,6 +17,7 @@ The "Nullplatform Login" GitHub Action automates the login process for Nullplatf
 - [Inputs](#inputs)
 - [Outputs](#outputs)
 - [Usage](#usage)
+- [Releasing](#releasing)
 - [License](#license)
 
 ## Inputs
@@ -59,6 +60,12 @@ jobs:
 ```
 
 In this example, the GitHub Action logs in to Nullplatform using the provided API key and retrieves the access token, which can be used in subsequent steps.
+
+## Releasing
+
+Merging a change whose commit title starts with `fix:` or `feat:` makes a workflow open a release PR. Merging that one publishes the version and moves the major tag (`v1`).
+
+The steps, for people and for coding agents, are in [AGENTS.md](AGENTS.md#releasing).
 
 ## License
 
