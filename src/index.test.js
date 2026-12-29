@@ -7,9 +7,13 @@ dotenv.config();
 
 test('test runs correctly for valid access token', () => {
   const ip = path.join(__dirname, 'index.js');
-  // With no GITHUB_ENV file to write to, the action prints the variable
-  const env = { ...process.env, GITHUB_ENV: '' };
-  const result = cp.execSync(`node ${ip}`, { env }).toString();
+  const env = {
+    ...process.env,
+    'INPUT_API-KEY': process.env.NULLPLATFORM_API_KEY,
+    GITHUB_ENV: '', // With no file to write to, the action prints the variable
+  };
+  // Not execSync: its shell can drop a variable with a hyphen in its name
+  const result = cp.execFileSync('node', [ip], { env }).toString();
   // A failed toContain would print the output, which holds the access token
   expect(result.includes('NULLPLATFORM_ACCESS_TOKEN')).toBe(true);
 });
