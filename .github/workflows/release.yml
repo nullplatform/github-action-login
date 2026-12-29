@@ -20,7 +20,7 @@ permissions: {}
 jobs:
   release:
     if: github.event_name == 'push'
-    uses: nullplatform/actions-nullplatform/.github/workflows/release.yml@v1
+    uses: nullplatform/actions-nullplatform/.github/workflows/release.yml@72042f151c7efb0981554994cf07444cad8d9b5b # v1.14.1
     permissions:
       contents: write
       pull-requests: write
@@ -36,7 +36,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           # A bare name would match a branch before the tag
           ref: refs/tags/${{ inputs.tag || needs.release.outputs.tag_name }}

@@ -1,11 +1,19 @@
 version: 2
+# The prefix is the type of the commit title, so it decides whether an update is released
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: daily
+    commit-message:
+      prefix: ci
+      include: scope
 
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: daily
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
