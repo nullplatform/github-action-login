@@ -7,8 +7,12 @@ dotenv.config();
 
 test('test runs correctly for valid access token', () => {
   const ip = path.join(__dirname, 'index.js');
-  const result = cp.execSync(`node ${ip}`, { env: process.env }).toString();
-  expect(result).toContain('NULLPLATFORM_ACCESS_TOKEN');
+  try {
+    const result = cp.execSync(`node ${ip}`, { env: process.env }).toString();
+    expect(result).toContain('NULLPLATFORM_ACCESS_TOKEN');
+  } catch (err) {
+    expect.fail(err.message);
+  }
 });
 
 test('test fails for invalid access token', () => {
