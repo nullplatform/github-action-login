@@ -3176,14 +3176,15 @@ class HttpClient {
       if (isLastAttempt || !RETRYABLE_STATUS_CODES.includes(statusCode)) {
         return response;
       }
-      // Closes the connection: one left idle during the wait can time out as the retry reuses it.
+      // Closes the connection. Draining the body would leave it open for the retry to reuse, and
+      // it can time out during the wait.
       response.message.destroy();
       reason = `[${statusCode}] ${statusMessage}`;
     } catch (error) {
       if (isLastAttempt || !RETRYABLE_ERROR_CODES.includes(error.code)) {
         throw error;
       }
-      reason = error.message;
+      reason = error.message || error.code; // No message when all the addresses of a host fail
     }
     core.info(`Request failed: ${reason}. Retrying in ${delay / 1000}s...`);
     await wait(delay);

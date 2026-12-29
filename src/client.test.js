@@ -38,6 +38,7 @@ describe('http client retries', () => {
     expect(post).toHaveBeenCalledTimes(2);
     expect(post.mock.calls[1]).toEqual(post.mock.calls[0]);
     expect(failure.message.destroy).toHaveBeenCalled();
+    expect(core.info).toHaveBeenCalledWith(`Request failed: [${statusCode}] mock status. Retrying in 1s...`);
   });
 
   it.each(['ECONNREFUSED', 'ECONNRESET', 'EPIPE'])('retries a connection that fails with %s', async (code) => {
@@ -49,6 +50,17 @@ describe('http client retries', () => {
 
     await expect(result).resolves.toEqual(TOKEN);
     expect(post).toHaveBeenCalledTimes(2);
+  });
+
+  it('logs the error code when the connection error has no message', async () => {
+    post.mockRejectedValueOnce(Object.assign(new Error(), { code: 'ECONNREFUSED' }))
+      .mockResolvedValueOnce(succeed());
+
+    const result = new HttpClient().post('login', {});
+    await jest.runAllTimersAsync();
+
+    await result;
+    expect(core.info).toHaveBeenCalledWith('Request failed: ECONNREFUSED. Retrying in 1s...');
   });
 
   it('waits 1, 2 and 4 seconds, then fails with the last response', async () => {
